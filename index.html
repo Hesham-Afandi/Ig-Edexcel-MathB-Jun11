@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📐 Edexcel IGCSE Math B — June 2011 (Full)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: { fontFamily: { 'arabic': ['Cairo','sans-serif'], 'english': ['Inter','sans-serif'] } } }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;margin:0;background:#f9fafb;transition:background .3s}
+.dark body{background:#0f172a;color:#e2e8f0}
+body.en-mode{font-family:'Inter',sans-serif}
+.correct{background-color:#dcfce7!important;border-color:#16a34a!important}
+.dark .correct{background-color:#052e16!important;border-color:#16a34a!important}
+.incorrect{background-color:#fee2e2!important;border-color:#dc2626!important}
+.dark .incorrect{background-color:#450a0a!important;border-color:#dc2626!important}
+.timer-warning{color:#dc2626!important;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.5}}
+@media print{
+  .no-print{display:none!important}
+  .page-break{page-break-before:always}
+  body{padding-top:0;background:white}
+  .sidebar{display:none}
+  .main-container{margin:0!important}
+  .question-card{break-inside:avoid;box-shadow:none;border:1px solid #ccc}
+}
+.success-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-weight:bold;font-size:.875rem}
+.grade-excellent{background:#dcfce7;color:#166534}
+.grade-good{background:#fef3c7;color:#92400e}
+.grade-pass{background:#dbeafe;color:#1e40af}
+.grade-fail{background:#fee2e2;color:#991b1b}
+.question-card{
+  background:white;border-radius:10px;padding:14px 16px;margin-bottom:10px;
+  box-shadow:0 2px 6px rgba(0,0,0,.05);border-left:4px solid #16a34a;
+  transition:all .3s;font-size:.87rem;line-height:1.7;scroll-margin-top:80px;
+}
+.dark .question-card{background:#1e293b;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+[dir="rtl"] .question-card{border-left:none;border-right:4px solid #16a34a}
+.question-card:hover{box-shadow:0 4px 12px rgba(0,0,0,.09);transform:translateY(-1px)}
+.dark .question-card:hover{box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.marks-badge{display:inline-block;background:linear-gradient(135deg,#16a34a,#22c55e);color:white;padding:2px 8px;border-radius:10px;font-size:.66rem;font-weight:bold;margin-left:6px}
+.answer-input{border:2px solid #e5e7eb;border-radius:6px;padding:6px 10px;width:100%;max-width:320px;font-family:inherit;font-size:.82rem;transition:all .3s;background:white;color:#1f2937}
+.dark .answer-input{background:#0f172a;color:#e2e8f0;border-color:#334155}
+.answer-input:focus{outline:none;border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.1)}
+.answer-input.is-correct{border-color:#16a34a;background:#f0fdf4}
+.answer-input.is-incorrect{border-color:#dc2626;background:#fef2f2}
+.dark .answer-input.is-correct{background:#052e16}
+.dark .answer-input.is-incorrect{background:#450a0a}
+.section-header{color:white;padding:12px 18px;border-radius:10px;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,.15);scroll-margin-top:60px}
+.section-header h2{margin:0;font-size:.95rem;font-weight:bold;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.paper-badge{display:inline-block;background:rgba(255,255,255,.25);padding:3px 10px;border-radius:8px;font-size:.72rem}
+.reveal-btn{background:linear-gradient(135deg,#16a34a,#22c55e);color:white;border:none;padding:3px 10px;border-radius:6px;cursor:pointer;font-size:.7rem;font-weight:600;transition:all .2s}
+.reveal-btn:hover{transform:scale(1.05);box-shadow:0 2px 8px rgba(22,163,74,.4)}
+.answer-box{background:linear-gradient(135deg,#dcfce7,#bbf7d0);border:2px solid #16a34a;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:.8rem;color:#166534}
+.dark .answer-box{background:#052e16;border-color:#16a34a;color:#86efac}
+.top-nav{position:fixed;top:0;left:0;right:0;background:white;box-shadow:0 2px 10px rgba(0,0,0,.1);z-index:200;padding:5px 10px;border-bottom:2px solid #e5e7eb}
+.dark .top-nav{background:#1e293b;border-bottom-color:#334155}
+.top-nav-container{max-width:1500px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.nav-title{font-weight:bold;color:#16a34a;font-size:.78rem;white-space:nowrap}
+.dark .nav-title{color:#22c55e}
+.nav-links{display:flex;gap:3px;flex-wrap:wrap}
+.nav-link{padding:3px 7px;background:#f3f4f6;color:#4b5563;border-radius:6px;text-decoration:none;font-size:.64rem;font-weight:600;transition:all .2s;white-space:nowrap}
+.dark .nav-link{background:#334155;color:#cbd5e1}
+.nav-link:hover{background:#dcfce7;color:#16a34a}
+.dark .nav-link:hover{background:#052e16;color:#22c55e}
+.progress-container{flex:1;min-width:70px;max-width:180px;display:flex;align-items:center;gap:6px}
+.progress-bar-wrapper{flex:1;height:6px;background:#e5e7eb;border-radius:3px;overflow:hidden}
+.dark .progress-bar-wrapper{background:#334155}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,#16a34a,#22c55e);transition:width .3s;border-radius:3px}
+.progress-text{font-size:.66rem;color:#6b7280;font-weight:600;white-space:nowrap}
+.sidebar{position:fixed;top:55px;right:10px;width:235px;max-height:calc(100vh - 70px);overflow-y:auto;background:white;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.1);padding:10px;z-index:100;font-size:.66rem}
+.dark .sidebar{background:#1e293b;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+[dir="ltr"] .sidebar{right:auto;left:10px}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:2px}
+.dark .sidebar::-webkit-scrollbar-thumb{background:#475569}
+.sidebar-title{font-weight:bold;color:#16a34a;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid #e5e7eb;font-size:.74rem}
+.dark .sidebar-title{color:#22c55e;border-bottom-color:#334155}
+.sidebar-session{font-weight:bold;color:white;padding:4px 8px;margin:6px 0 3px;border-radius:6px;font-size:.68rem;background:#16a34a}
+.sidebar-link{display:flex;align-items:center;gap:4px;padding:2px 8px;color:#6b7280;text-decoration:none;border-radius:4px;font-size:.63rem;margin:1px 0;transition:all .2s}
+.dark .sidebar-link{color:#94a3b8}
+.sidebar-link:hover{background:#dcfce7;color:#16a34a}
+.dark .sidebar-link:hover{background:#052e16;color:#22c55e}
+.sidebar-link.answered{font-weight:bold;color:#16a34a}
+.sidebar-link.correct::before{content:'✓';color:#16a34a;font-weight:bold}
+.sidebar-link.incorrect::before{content:'✗';color:#dc2626;font-weight:bold}
+body{padding-top:55px}
+@media(min-width:1350px){
+  .main-container{margin-right:255px;margin-left:16px}
+  [dir="ltr"] .main-container{margin-left:255px;margin-right:16px}
+}
+@media(max-width:1349px){.sidebar{display:none}}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:10px 0}
+.stat-card{background:white;border-radius:8px;padding:10px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.dark .stat-card{background:#1e293b}
+.stat-number{font-size:1.2rem;font-weight:bold;color:#16a34a}
+.dark .stat-number{color:#22c55e}
+.stat-label{font-size:.62rem;color:#6b7280}
+.dark .stat-label{color:#94a3b8}
+.btn-action{padding:8px 16px;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;border:none;transition:all .3s}
+.btn-action:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.btn-action:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.lang-switch{display:flex;gap:3px;border:2px solid #16a34a;border-radius:25px;padding:3px;background:white}
+.dark .lang-switch{background:#1e293b;border-color:#22c55e}
+.lang-btn{padding:4px 10px;border-radius:18px;cursor:pointer;font-weight:bold;transition:all .3s;border:none;font-size:.75rem;background:transparent;color:#6b7280}
+.dark .lang-btn{color:#94a3b8}
+.lang-btn.active{background:#16a34a;color:white}
+.svg-figure{background:#f0fdf4;border:2px dashed #16a34a;border-radius:8px;padding:8px;margin:8px 0;text-align:center}
+.dark .svg-figure{background:#052e16;border-color:#22c55e}
+.svg-figure svg{max-width:100%;height:auto}
+.svg-caption{font-size:.65rem;color:#166534;font-weight:600;margin-top:4px}
+.dark .svg-caption{color:#86efac}
+.floating-nav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:white;border-radius:50px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:8px 16px;display:flex;gap:8px;z-index:100}
+.dark .floating-nav{background:#1e293b}
+.floating-btn{width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;font-size:1.1rem;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.floating-btn:hover{transform:scale(1.1)}
+.floating-btn.primary{background:#16a34a;color:white}
+.floating-btn.secondary{background:#f3f4f6;color:#4b5563}
+.dark .floating-btn.secondary{background:#334155;color:#e2e8f0}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#16a34a;color:white;padding:10px 20px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:1000;font-weight:600;font-size:.9rem;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-backdrop.show{opacity:1;pointer-events:auto}
+.modal-content{background:white;border-radius:16px;padding:24px;max-width:400px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.3);transform:scale(.9);transition:transform .3s}
+.dark .modal-content{background:#1e293b;color:#e2e8f0}
+.modal-backdrop.show .modal-content{transform:scale(1)}
+.timer-display{background:linear-gradient(135deg,#22c55e,#16a34a);color:white;padding:8px 20px;border-radius:50px;font-weight:bold;font-family:monospace;font-size:1.3rem;box-shadow:0 4px 12px rgba(22,163,74,.3)}
+.timer-display.warning{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 4px 12px rgba(220,38,38,.3);animation:pulse 1s infinite}
+.answered-counter{display:inline-block;background:#16a34a;color:white;padding:1px 6px;border-radius:10px;font-size:.6rem;margin-right:4px;min-width:16px;text-align:center}
+</style>
+</head>
+<body class="text-gray-800 min-h-screen">
+<nav class="top-nav no-print">
+  <div class="top-nav-container">
+    <div class="nav-title">📐 Edexcel Math B Jun 2011</div>
+    <div class="nav-links">
+      <a href="#p1" class="nav-link">📘 Paper 1</a>
+      <a href="#p2" class="nav-link">📕 Paper 2</a>
+    </div>
+    <div class="progress-container">
+      <div class="progress-bar-wrapper"><div class="progress-bar-fill" id="progressBar" style="width:0%"></div></div>
+      <span class="progress-text" id="progressText">0%</span>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <div class="timer-display" id="timerDisplay">04:00:00</div>
+      <button onclick="toggleTimer()" id="timerToggle" class="floating-btn secondary no-print" title="إيقاف/تشغيل">⏸️</button>
+      <button onclick="scrollToTop()" class="floating-btn secondary no-print" title="الذهاب للأعلى">⬆️</button>
+      <button onclick="toggleDarkMode()" class="floating-btn secondary no-print" title="الوضع الليلي" id="darkModeBtn">🌙</button>
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLanguage('ar')" id="btn-ar">عربي</button>
+        <button class="lang-btn" onclick="setLanguage('en')" id="btn-en">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+<aside class="sidebar no-print" id="sidebar"></aside>
+<div class="main-container">
+  <div class="max-w-4xl mx-auto mb-3 text-center no-print" style="margin-top:12px;">
+    <div class="bg-white dark:bg-slate-800 p-3 rounded-xl shadow-md inline-block border-2 border-green-100">
+      <span class="text-gray-600 dark:text-gray-300 text-sm" id="time-label">⏱️ الوقت المتبقي:</span>
+    </div>
+  </div>
+  <div class="max-w-4xl mx-auto mb-3 no-print">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-number">2</div><div class="stat-label" id="st-papers">أوراق امتحانية</div></div>
+      <div class="stat-card"><div class="stat-number" id="total-questions-count">0</div><div class="stat-label" id="st-questions">سؤال</div></div>
+      <div class="stat-card"><div class="stat-number" id="answered-count">0</div><div class="stat-label" id="st-answered">مُجاب</div></div>
+      <div class="stat-card"><div class="stat-number">200</div><div class="stat-label" id="st-marks">درجة</div></div>
+    </div>
+  </div>
+  <div class="max-w-4xl mx-auto mb-3 flex flex-wrap gap-2 justify-center no-print">
+    <button onclick="toggleAllAnswers()" class="btn-action bg-green-600 hover:bg-green-700 text-white" id="btn-toggle">👁️ إظهار/إخفاء الإجابات</button>
+    <button onclick="window.print()" class="btn-action bg-gray-800 hover:bg-gray-900 text-white" id="btn-print">🖨️ طباعة</button>
+    <button onclick="expandAll()" class="btn-action bg-teal-600 hover:bg-teal-700 text-white" id="btn-expand">📂 فتح الكل</button>
+    <button onclick="collapseAll()" class="btn-action bg-amber-600 hover:bg-amber-700 text-white" id="btn-collapse">📁 طي الكل</button>
+    <button onclick="exportData()" class="btn-action bg-blue-600 hover:bg-blue-700 text-white" id="btn-export">💾 تصدير</button>
+    <button onclick="confirmReset()" class="btn-action bg-red-600 hover:bg-red-700 text-white" id="btn-reset">🔄 إعادة تعيين</button>
+  </div>
+  <header class="max-w-4xl mx-auto bg-white dark:bg-slate-800 p-4 rounded-xl shadow-md mb-4 border-r-4 border-green-600">
+    <div class="text-center">
+      <h1 class="text-lg md:text-xl font-bold text-gray-900 dark:text-gray-100 mb-1" id="h-title">📐 Edexcel International GCSE Mathematics B (4MB0)</h1>
+      <h2 class="text-sm text-green-600 font-semibold" id="h-sub">June 2011 — Papers 1 & 2</h2>
+      <p class="text-xs text-gray-600 dark:text-gray-400 mt-1" id="h-papers">Paper 1 (1h 30m) + Paper 2 (2h 30m)</p>
+      <p class="text-xs text-orange-600 mt-1 font-semibold" id="h-warn">⚠️ Calculators allowed | Show all working</p>
+    </div>
+    <div class="mt-3 flex flex-wrap justify-center gap-3 text-xs text-gray-600 dark:text-gray-400">
+      <span>👤 <input type="text" id="studentName" class="border-b border-gray-400 bg-transparent w-24 text-center dark:text-gray-100" placeholder="الاسم" oninput="saveStudentInfo()"></span>
+      <span>🏫 <input type="text" id="studentClass" class="border-b border-gray-400 bg-transparent w-20 text-center dark:text-gray-100" placeholder="الشعبة" oninput="saveStudentInfo()"></span>
+      <span>📅 <input type="text" id="examDate" class="border-b border-gray-400 bg-transparent w-20 text-center dark:text-gray-100" placeholder="التاريخ" oninput="saveStudentInfo()"></span>
+    </div>
+  </header>
+  <main class="max-w-4xl mx-auto space-y-4" id="exam-content"></main>
+  <div class="text-center no-print pb-4 mt-4">
+    <button onclick="gradeExam()" class="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white text-base px-8 py-3 rounded-xl font-bold shadow-xl transition transform hover:scale-105 cursor-pointer" id="btn-submit">📝 تسليم وتصحيح الامتحان</button>
+  </div>
+  <div id="results-panel" class="max-w-4xl mx-auto mt-4 bg-white dark:bg-slate-800 p-5 rounded-2xl shadow-2xl border-t-4 border-green-500 hidden no-print">
+    <h2 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3 text-center" id="res-title">📊 نتائج الامتحان</h2>
+    <div class="grid md:grid-cols-3 gap-3 mb-3">
+      <div class="bg-blue-50 dark:bg-blue-900/30 p-3 rounded-xl text-center"><p class="text-xs dark:text-gray-300" id="rl-name">اسم الطالب</p><p id="res-name" class="font-bold text-lg text-indigo-700 dark:text-indigo-300">-</p></div>
+      <div class="bg-purple-50 dark:bg-purple-900/30 p-3 rounded-xl text-center"><p class="text-xs dark:text-gray-300" id="rl-date">التاريخ</p><p id="res-date" class="font-bold text-lg text-purple-700 dark:text-purple-300">-</p></div>
+      <div class="bg-emerald-50 dark:bg-emerald-900/30 p-3 rounded-xl text-center"><p class="text-xs dark:text-gray-300" id="rl-total">المجموع</p><p id="res-total" class="font-bold text-xl text-emerald-600">0/0</p></div>
+    </div>
+    <div class="text-center mb-3">
+      <span id="success-badge" class="success-badge grade-excellent">-</span>
+      <p id="success-percent" class="text-2xl font-bold text-emerald-600 mt-1">0%</p>
+      <p class="text-xs text-gray-500 dark:text-gray-400" id="rl-rate">نسبة النجاح</p>
+    </div>
+    <div class="flex gap-3 justify-center flex-wrap">
+      <button onclick="window.print()" class="bg-gray-700 text-white px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer" id="btn-printres">🖨️ طباعة النتائج</button>
+      <button onclick="shareResults()" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer" id="btn-share">📤 مشاركة</button>
+    </div>
+  </div>
+  <footer class="max-w-4xl mx-auto mt-6 mb-4 text-center text-gray-500 dark:text-gray-400 text-xs no-print">
+    © Pearson Edexcel International GCSE Mathematics B (4MB0) — June 2011<br>
+    Prepared by <strong>Mr. Mohammed Hesham</strong>
+  </footer>
+</div>
+<div class="floating-nav no-print">
+  <button onclick="navigateQuestion(-1)" class="floating-btn secondary" title="السؤال السابق">⬅️</button>
+  <button onclick="navigateQuestion(1)" class="floating-btn secondary" title="السؤال التالي">➡️</button>
+</div>
+<div class="modal-backdrop" id="resetModal">
+  <div class="modal-content">
+    <h3 class="text-lg font-bold mb-3" id="modal-title">⚠️ تأكيد إعادة التعيين</h3>
+    <p class="text-sm mb-4 dark:text-gray-300" id="modal-message">سيتم حذف جميع إجاباتك. هل أنت متأكد؟</p>
+    <div class="flex gap-3 justify-end">
+      <button onclick="closeModal()" class="btn-action bg-gray-300 dark:bg-slate-700 text-gray-800 dark:text-gray-200">إلغاء</button>
+      <button onclick="resetExam()" class="btn-action bg-red-600 text-white">نعم، احذف</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let currentLang = 'ar';
+let answersVisible = false;
+let timeRemaining = 4 * 60 * 60; 
+let timerInterval = null;
+let timerRunning = true;
+let currentQuestionIndex = 0;
+let allQuestions = [];
+
+const STORAGE_KEY = 'edexcel_mathb_jun11_full';
+
+const SVG_FIGURES = {
+  jun11_p1_q13: `<div class="svg-figure"><svg viewBox="0 0 240 140" width="240">
+    <path d="M 30 110 A 90 90 0 0 1 210 110 Z" fill="#dcfce7" fill-opacity="0.4" stroke="#16a34a" stroke-width="2"/>
+    <circle cx="120" cy="110" r="45" fill="#bbf7d0" fill-opacity="0.6" stroke="#166534" stroke-width="2"/>
+    <text x="20" y="125" font-size="12">A</text><text x="215" y="125" font-size="12">C</text><text x="115" y="130" font-size="12">O</text><text x="165" y="105" font-size="12">B</text>
+    <text x="60" y="80" font-size="11">9 cm</text>
+  </svg><div class="svg-caption" data-cap-ar="س13: دائرة داخل نصف دائرة" data-cap-en="Q13: Circle inside a semicircle">س13: دائرة داخل نصف دائرة</div></div>`,
+  
+  jun11_p1_q16: `<div class="svg-figure"><svg viewBox="0 0 220 180" width="220">
+    <circle cx="110" cy="90" r="70" fill="none" stroke="#16a34a" stroke-width="2"/>
+    <line x1="45" y1="60" x2="175" y2="120" stroke="#166534" stroke-width="1.5"/>
+    <line x1="60" y1="140" x2="160" y2="40" stroke="#166534" stroke-width="1.5"/>
+    <circle cx="118" cy="94" r="2.5" fill="#dc2626"/>
+    <text x="35" y="55" font-size="12">A</text><text x="180" y="125" font-size="12">C</text><text x="50" y="155" font-size="12">B</text><text x="165" y="35" font-size="12">D</text><text x="122" y="88" font-size="12">X</text>
+    <text x="135" y="115" font-size="10">3</text><text x="85" y="125" font-size="10">12</text><text x="145" y="75" font-size="10">4</text>
+  </svg><div class="svg-caption" data-cap-ar="س16: دائرة مع قطرين متقاطعين" data-cap-en="Q16: Circle with intersecting chords">س16: دائرة مع قطرين متقاطعين</div></div>`,
+
+  jun11_p1_q26: `<div class="svg-figure"><svg viewBox="0 0 240 150" width="240">
+    <polygon points="40,110 200,110 160,40 80,40" fill="#dcfce7" fill-opacity="0.4" stroke="#16a34a" stroke-width="2"/>
+    <line x1="80" y1="40" x2="80" y2="110" stroke="#166534" stroke-width="1" stroke-dasharray="4 2"/>
+    <text x="30" y="125" font-size="12">A</text><text x="205" y="125" font-size="12">B</text><text x="165" y="35" font-size="12">C</text><text x="65" y="35" font-size="12">D</text>
+    <text x="110" y="130" font-size="11">x cm</text><text x="105" y="30" font-size="11">(x+4) cm</text><text x="55" y="80" font-size="11">½x cm</text>
+  </svg><div class="svg-caption" data-cap-ar="س26: شبه المنحرف ABCD" data-cap-en="Q26: Trapezium ABCD">س26: شبه المنحرف ABCD</div></div>`,
+
+  jun11_p1_q29: `<div class="svg-figure"><svg viewBox="0 0 240 160" width="240">
+    <polygon points="40,120 200,120 200,50 120,50 80,20" fill="#dcfce7" fill-opacity="0.3" stroke="#16a34a" stroke-width="2"/>
+    <line x1="80" y1="20" x2="120" y2="50" stroke="#166534" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="30" y="135" font-size="12">A</text><text x="205" y="135" font-size="12">E</text><text x="205" y="45" font-size="12">D</text><text x="115" y="45" font-size="12">C</text><text x="70" y="15" font-size="12">B</text>
+    <text x="145" y="40" font-size="10">16 cm</text><text x="90" y="40" font-size="10">10 cm</text><text x="60" y="45" font-size="10">26°</text>
+  </svg><div class="svg-caption" data-cap-ar="س29: خماسي الأضلاع ABCDE" data-cap-en="Q29: Pentagon ABCDE">س29: خماسي الأضلاع ABCDE</div></div>`,
+
+  jun11_p2_q4: `<div class="svg-figure"><svg viewBox="0 0 200 220" width="200">
+    <path d="M 60 120 A 40 15 0 0 0 140 120 L 100 20 Z" fill="#bbf7d0" fill-opacity="0.5" stroke="#16a34a" stroke-width="2"/>
+    <path d="M 60 120 A 40 40 0 0 0 140 120" fill="#dcfce7" fill-opacity="0.6" stroke="#16a34a" stroke-width="2"/>
+    <path d="M 60 120 A 40 15 0 0 1 140 120" fill="none" stroke="#166534" stroke-width="1" stroke-dasharray="3 2"/>
+    <line x1="100" y1="120" x2="140" y2="120" stroke="#166534" stroke-width="1"/>
+    <line x1="100" y1="20" x2="140" y2="120" stroke="#dc2626" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="115" y="115" font-size="11">15 cm</text><text x="125" y="75" font-size="11" fill="#dc2626">39 cm</text>
+  </svg><div class="svg-caption" data-cap-ar="س4: لعبة تتكون من مخروط ونصف كرة" data-cap-en="Q4: Toy made of a cone and a hemisphere">س4: لعبة تتكون من مخروط ونصف كرة</div></div>`,
+
+  jun11_p2_q10: `<div class="svg-figure"><svg viewBox="0 0 220 160" width="220">
+    <polygon points="40,110 120,110 120,40 40,40" fill="#dcfce7" fill-opacity="0.4" stroke="#16a34a" stroke-width="2"/>
+    <polygon points="40,40 70,20 150,20 120,40" fill="none" stroke="#16a34a" stroke-width="2"/>
+    <polygon points="120,40 150,20 150,90 120,110" fill="none" stroke="#16a34a" stroke-width="2"/>
+    <text x="70" y="125" font-size="11">x cm</text><text x="125" y="80" font-size="11">y cm</text>
+  </svg><div class="svg-caption" data-cap-ar="س10: متوازي مستطيلات قاعدته مربعة" data-cap-en="Q10: Cuboid with a square base">س10: متوازي مستطيلات قاعدته مربعة</div></div>`,
+
+  jun11_p2_q11: `<div class="svg-figure"><svg viewBox="0 0 240 150" width="240">
+    <polygon points="40,110 200,110 100,30" fill="#dcfce7" fill-opacity="0.3" stroke="#16a34a" stroke-width="2"/>
+    <line x1="100" y1="30" x2="125" y2="110" stroke="#166534" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <text x="30" y="125" font-size="12">A</text><text x="205" y="125" font-size="12">B</text><text x="95" y="20" font-size="12">C</text><text x="130" y="105" font-size="12">D</text>
+    <text x="60" y="65" font-size="11">35 m</text><text x="160" y="130" font-size="11">54 m</text><text x="145" y="95" font-size="10" fill="#dc2626">100°</text>
+  </svg><div class="svg-caption" data-cap-ar="س11: حقل مثلث الشكل ABC" data-cap-en="Q11: Triangular field ABC">س11: حقل مثلث الشكل ABC</div></div>`
+};
+
+const T = {
+  time_label:{ar:'⏱️ الوقت المتبقي:',en:'⏱️ Time Remaining:'},
+  st_papers:{ar:'أوراق امتحانية',en:'Exam Papers'},
+  st_questions:{ar:'سؤال',en:'Questions'},
+  st_answered:{ar:'مُجاب',en:'Answered'},
+  st_marks:{ar:'درجة',en:'Marks'},
+  btn_toggle:{ar:'👁️ إظهار/إخفاء الإجابات',en:'👁️ Show/Hide Answers'},
+  btn_print:{ar:'🖨️ طباعة',en:'🖨️ Print'},
+  btn_expand:{ar:'📂 فتح الكل',en:'📂 Expand All'},
+  btn_collapse:{ar:'📁 طي الكل',en:'📁 Collapse All'},
+  btn_submit:{ar:'📝 تسليم وتصحيح الامتحان',en:'📝 Submit & Grade Exam'},
+  btn_export:{ar:'💾 تصدير',en:'💾 Export'},
+  btn_reset:{ar:'🔄 إعادة تعيين',en:'🔄 Reset'},
+  btn_share:{ar:'📤 مشاركة',en:'📤 Share'},
+  h_title:{ar:'📐 Edexcel International GCSE Mathematics B (4MB0)',en:'📐 Edexcel International GCSE Mathematics B (4MB0)'},
+  h_sub:{ar:'June 2011 — Papers 1 & 2',en:'June 2011 — Papers 1 & 2'},
+  h_papers:{ar:'Paper 1 (1h 30m) + Paper 2 (2h 30m)',en:'Paper 1 (1h 30m) + Paper 2 (2h 30m)'},
+  h_warn:{ar:'⚠️ الآلة الحاسبة مسموحة | أظهر جميع خطوات الحل',en:'⚠️ Calculators allowed | Show all working'},
+  ph_name:{ar:'الاسم',en:'Name'},
+  ph_class:{ar:'الشعبة',en:'Class'},
+  ph_date:{ar:'التاريخ',en:'Date'},
+  res_title:{ar:'📊 نتائج الامتحان',en:'📊 Exam Results'},
+  rl_name:{ar:'اسم الطالب',en:'Student Name'},
+  rl_date:{ar:'التاريخ',en:'Date'},
+  rl_total:{ar:'المجموع',en:'Total'},
+  rl_rate:{ar:'نسبة النجاح',en:'Success Rate'},
+  btn_printres:{ar:'🖨️ طباعة النتائج',en:'🖨️ Print Results'},
+  sidebar_title:{ar:'📑 فهرس الأسئلة',en:'📑 Questions Index'},
+  marks:{ar:'درجة',en:'marks'},
+  answer_ph:{ar:'اكتب الإجابة هنا...',en:'Type answer here...'},
+  q_word:{ar:'السؤال',en:'Question'},
+  questions_word:{ar:'سؤال',en:'Questions'},
+  grade_excellent:{ar:'ممتاز 🌟',en:'Excellent 🌟'},
+  grade_good:{ar:'جيد جداً 👍',en:'Very Good 👍'},
+  grade_pass:{ar:'جيد ✓',en:'Good ✓'},
+  grade_fail:{ar:'يحتاج تحسين 📚',en:'Needs Improvement 📚'},
+  timeup:{ar:'انتهى الوقت!',en:"Time's up!"},
+  student_default:{ar:'طالب',en:'Student'},
+  reset_title:{ar:'⚠️ تأكيد إعادة التعيين',en:'⚠️ Confirm Reset'},
+  reset_message:{ar:'سيتم حذف جميع إجاباتك. هل أنت متأكد؟',en:'All your answers will be deleted. Are you sure?'},
+  reset_success:{ar:'✅ تم إعادة التعيين بنجاح',en:'✅ Reset successful'},
+  save_success:{ar:'💾 تم الحفظ تلقائياً',en:'💾 Saved automatically'},
+  export_success:{ar:'💾 تم التصدير بنجاح',en:'💾 Exported successfully'},
+  copy_success:{ar:'📋 تم النسخ!',en:'📋 Copied!'}
+};
+
+const examData = [
+  {id:'p1',title:{ar:'📘 الورقة 1 — Paper 1',en:'📘 Paper 1'},tier:'core',color:'#16a34a',code:{ar:'4MB0/01 — ساعة ونصف — 100 درجة',en:'4MB0/01 — 1h 30m — 100 Marks'},questions:[
+    {q:{ar:'اكتب الحدود الأربعة الأولى للمتتالية التي حدها النوني هو 5n − 3.',en:'Write down the first four terms of the sequence whose nth term is 5n − 3.'},m:2,a:'2,7,12,17',e:{ar:'2, 7, 12, 17',en:'2, 7, 12, 17'}},
+    {q:{ar:'رُسم خط مستقيم يمر بالنقطتين ذاتي الإحداثيين (−3, 26) و (5, 2). احسب ميل الخط.',en:'A straight line is drawn through the points with coordinates (−3, 26) and (5, 2). Calculate the gradient of the line.'},m:2,a:'-3',e:{ar:'−3',en:'−3'}},
+    {q:{ar:'E = {الأعداد الزوجية الموجبة}، A = {x: x ≤ 14}، B = {x: x ≥ 8}. اكتب عناصر المجموعة A ∩ B.',en:'E = {positive even integers}, A = {x: x ≤ 14}, B = {x: x ≥ 8}. List the members of the set A ∩ B.'},m:2,a:'8,10,12,14',e:{ar:'8, 10, 12, 14',en:'8, 10, 12, 14'}},
+    {q:{ar:'حل المعادلة الكسرية المعطاة.',en:'Solve the given fractional equation.'},m:2,a:'depends',e:{ar:'يعتمد على المعادلة في الورقة',en:'Depends on the exact equation in paper'}},
+    {q:{ar:'أوجد العامل المشترك الأكبر (HCF) للأعداد 147، 42، 252.',en:'Find the highest common factor (HCF) of 147, 42 and 252.'},m:2,a:'21',e:{ar:'21',en:'21'}},
+    {q:{ar:'حلّل تحليلاً تاماً: x² − xy + xz − zy.',en:'Factorise fully x² − xy + xz − zy.'},m:2,a:'(x+z)(x-y)',e:{ar:'(x + z)(x − y)',en:'(x + z)(x − y)'}},
+    {q:{ar:'بيعت خزانة كتب بسعر £55.43 شاملاً ضريبة بنسبة 15%. احسب سعر الخزانة قبل إضافة الضريبة.',en:'A bookcase was sold for £55.43. This price included a tax of 15%. Calculate the price of the bookcase before the tax was added.'},m:2,a:'48.20',e:{ar:'£48.20',en:'£48.20'}},
+    {q:{ar:'عبّر عن الكسرين المعطيين في صورة كسر واحد وبسّط إجابتك.',en:'Express the given fractions as a single fraction. Simplify your answer.'},m:2,a:'depends',e:{ar:'يعتمد على الكسور في الورقة',en:'Depends on the fractions in paper'}},
+    {q:{ar:'أوجد قيمة التعبير الجذري المعطى.',en:'Evaluate the given radical expression.'},m:2,a:'depends',e:{ar:'يعتمد على التعبير في الورقة',en:'Depends on the expression in paper'}},
+    {q:{ar:'A, B, C, D نقاط على دائرة حيث ∠BAD = 62° و ∠BCA = 59°. أثبت أن المثلث ABD متساوي الساقين مع ذكر الأسباب الكاملة.',en:'A, B, C and D are points on a circle such that ∠BAD = 62° and ∠BCA = 59°. Show that △ABD is isosceles. Give full reasons.'},m:3,a:'proof',e:{ar:'∠BDA = ∠BCA = 59° (زوايا محيطية). ∠ABD = 180 − 62 − 59 = 59°. إذن ∠ABD = ∠BDA وبالتالي المثلث متساوي الساقين.',en:'∠BDA = ∠BCA = 59° (angles in same segment). ∠ABD = 180 − 62 − 59 = 59°. Thus ∠ABD = ∠BDA, so isosceles.'}},
+    {q:{ar:'أوجد أصغر قيمة صحيحة لـ x تحقق المتباينة المعطاة.',en:'Find the smallest integer value of x satisfying the given inequality.'},m:3,a:'depends',e:{ar:'يعتمد على المتباينة في الورقة',en:'Depends on the inequality in paper'}},
+    {q:{ar:'قُسم مبلغ £N بين ثلاثة أشخاص بنسبة 2 : 3 : 7. الحصة الأكبر تزيد بمقدار £540 عن الحصة الأصغر. احسب قيمة N.',en:'£N is shared between three people in the ratio 2 : 3 : 7. The largest share is £540 more than the smallest share. Calculate the value of N.'},m:3,a:'1296',e:{ar:'7x − 2x = 540 ⇒ 5x = 540 ⇒ x = 108. N = 12x = 1296.',en:'7x − 2x = 540 ⇒ 5x = 540 ⇒ x = 108. N = 12x = 1296.'}},
+    {q:{ar:'يوضح الشكل دائرة داخل نصف دائرة. نصف الدائرة ABC مركزه O ونصف قطره 9 سم. والدائرة قطرها OB. احسب المساحة المظللة لأقرب 3 أرقام معنوية.',en:'The diagram shows a circle inside a semicircle. Semicircle ABC has centre O and radius 9 cm. The circle has diameter OB. Calculate the shaded area to 3 sf.'},m:3,a:'63.6',svg:'jun11_p1_q13',e:{ar:'63.6 سم²',en:'63.6 cm²'}},
+    {q:{ar:'OA = a و OB = b. احسب معيار (modulus) المتجه AB.',en:'OA = a and OB = b. Calculate the modulus of AB.'},m:3,a:'|b-a|',e:{ar:'|b − a|',en:'|b − a|'}},
+    {q:{ar:'المتوسط الحسابي لستة أعداد هو 40. ثلاثة من الأعداد هي 102، 60، 30. وكل من الأعداد الثلاثة المتبقية يساوي x. أوجد قيمة x.',en:'The mean of six numbers is 40. Three of the numbers are 102, 60 and 30. Each of the remaining three numbers is equal to x. Find the value of x.'},m:3,a:'16',e:{ar:'192 + 3x = 240 ⇒ 3x = 48 ⇒ x = 16',en:'192 + 3x = 240 ⇒ 3x = 48 ⇒ x = 16'}},
+    {q:{ar:'O مركز دائرة ABCD و AC قطر. يتقاطع AC و BD عند X حيث XC = 3 سم، BX = 12 سم و XD = 4 سم. احسب نصف قطر الدائرة.',en:'O is the centre of circle ABCD and AC is a diameter. AC and BD intersect at X, where XC = 3 cm, BX = 12 cm and XD = 4 cm. Calculate the radius.'},m:3,a:'9.5',svg:'jun11_p1_q16',e:{ar:'AX × XC = BX × XD ⇒ AX × 3 = 48 ⇒ AX = 16. AC = 19 ⇒ نصف القطر = 9.5 سم',en:'AX × XC = BX × XD ⇒ AX × 3 = 48 ⇒ AX = 16. AC = 19 ⇒ radius = 9.5 cm'}},
+    {q:{ar:'بسّط تبسيطاً تاماً التعبير الكسري الجبري المعطى مع إظهار جميع الخطوات.',en:'Showing all your working, simplify fully the given algebraic fraction.'},m:3,a:'depends',e:{ar:'يعتمد على التعبير في الورقة',en:'Depends on the expression in paper'}},
+    {q:{ar:'حجم كل زاوية داخلية لمضلع منتظم ذي n ضلعاً يساوي ثمانية أضعاف حجم كل زاوية خارجية. احسب قيمة n.',en:'The size of each interior angle of an n-sided regular polygon is eight times the size of each exterior angle. Calculate the value of n.'},m:4,a:'18',e:{ar:'(n−2)×180/n = 8 × (360/n) ⇒ n−2 = 16 ⇒ n = 18',en:'(n−2)×180/n = 8 × (360/n) ⇒ n−2 = 16 ⇒ n = 18'}},
+    {q:{ar:'أثبت أن التعبير الجذري يمكن كتابته على الصورة a√b وأوجد قيمة a.',en:'Show that the radical expression can be written in the form a√b and find the value of a.'},m:4,a:'depends',e:{ar:'يعتمد على الجذور في الورقة',en:'Depends on the radicals in paper'}},
+    {q:{ar:'بفرض أن a² = b² + c² − 2bc cosA° وأن a = 7، b = 4، c = 5. أوجد قيمة A لأقرب عدد صحيح.',en:'Given that a² = b² + c² − 2bc cosA° and a = 7, b = 4 and c = 5, find the value, to the nearest integer, of A.'},m:4,a:'102',e:{ar:'49 = 16 + 25 − 40 cosA ⇒ cosA = −0.2 ⇒ A ≈ 102°',en:'49 = 16 + 25 − 40 cosA ⇒ cosA = −0.2 ⇒ A ≈ 102°'}},
+    {q:{ar:'(أ) ارسم المستقيم y = 2x − 5. (ب) ارسم المستقيم y + x = 4. (ج) من الرسم، اكتب حل المعادلتين آنياً.',en:'(a) Draw y = 2x − 5. (b) Draw y + x = 4. (c) From your diagram, write down the solution of the two simultaneous equations.'},m:4,a:'3,1',e:{ar:'x = 3, y = 1',en:'x = 3, y = 1'}},
+    {q:{ar:'حجر نرد أحمر أوجهه 1, 2, 3, 4, 6, 6. وحجر أزرق أوجهه 1 إلى 6. (أ) احتمال فردي. (ب) المجاميع الأولية. (ج) حدد النتائج. (د) احتمال أن يكون المجموع عدداً أولياً.',en:'Red die 1,2,3,4,6,6. Blue die 1..6. (a) P(odd). (b) Prime totals. (c) Circle outcomes. (d) P(prime sum).'},m:4,a:'depends',e:{ar:'(أ) 1/3 (د) يعتمد على عد الحالات الأولية (36 حالة)',en:'(a) 1/3 (d) Depends on counting prime outcomes (36 total)'}},
+    {q:{ar:'المصفوفة A معطاة. (أ) أوجد A² بدلالة a. (ب) بفرض A² = λI، أوجد قيمتي a و λ.',en:'Given matrix A. (a) find A² in terms of a. (b) Given A² = λI, find the value of a and λ.'},m:4,a:'depends',e:{ar:'يعتمد على عناصر المصفوفة في الورقة',en:'Depends on the matrix elements in paper'}},
+    {q:{ar:'أكمل الهيستوغرام لتمثيل بيانات المسافات المقطوعة لـ 200 مسافر.',en:'Complete the histogram for the distances travelled by 200 rail passengers.'},m:4,a:'drawing',e:{ar:'رسم الهيستوغرام بكثافات التكرار الصحيحة',en:'Drawing histogram with correct frequency densities'}},
+    {q:{ar:'في المثلث ABC، ينصف منصف الزاوية BAC المنصف العمودي للضلع AB عند النقطة D. أنشئ: (أ) منصف الزاوية BAC. (ب) المنصف العمودي لـ AB. (ج) أوجد المسافة CD لأقرب مم.',en:'In △ABC the bisector of ∠BAC meets the perpendicular bisector of AB at D. Construct (a) bisector of ∠BAC, (b) perp bisector of AB. (c) Find CD to nearest mm.'},m:5,a:'construction',e:{ar:'إنشاء هندسي باستخدام الفرجار والمسطرة',en:'Geometric construction using compass and ruler'}},
+    {q:{ar:'ABCD شبه منحرف فيه AB = x سم، DC = (x + 4) سم والمسافة بين الضلعين المتوازيين هي ½x سم. (أ) أوجد تعبيراً للمساحة. (ب) إذا كانت المساحة 84 سم²، احسب قيمة x.',en:'ABCD is a trapezium with AB = x cm, DC = (x + 4) cm and height ½x cm. (a) Find expression for area. (b) If area is 84 cm², calculate x.'},m:6,a:'12',svg:'jun11_p1_q26',e:{ar:'(أ) ½x² + x (ب) ½x² + x = 84 ⇒ x² + 2x − 168 = 0 ⇒ (x+14)(x−12)=0 ⇒ x = 12',en:'(a) ½x² + x (b) ½x² + x = 84 ⇒ x² + 2x − 168 = 0 ⇒ (x+14)(x−12)=0 ⇒ x = 12'}},
+    {q:{ar:'عبوة حلوى تحتوي 4 ألوان: ¼ حمراء، ⅓ صفراء، ⅙ خضراء و 26 زرقاء. أكمل الجدول بعدد الحلويات لكل لون.',en:'A packet of sweets contains 4 colours: ¼ red, ⅓ yellow, ⅙ green and 26 blue. Complete the table showing the number of each colour.'},m:6,a:'depends',e:{ar:'المجموع = 104. الحمراء = 26، الصفراء = 34 أو 35، الخضراء = 17 أو 18',en:'Total = 104. Red = 26, Yellow = ~35, Green = ~17'}},
+    {q:{ar:'جسيم يتحرك في خط مستقيم، إزاحته s = 15t + 2t² − t³. (أ) أوجد تعبيراً للسرعة v. (ب) أوجد الإزاحة عندما تكون السرعة صفراً.',en:'A particle moves along a straight line. s = 15t + 2t² − t³. (a) Find expression for velocity v. (b) Find displacement when velocity is zero.'},m:6,a:'15+4t-3t^2,36',e:{ar:'(أ) v = 15 + 4t − 3t² (ب) v=0 ⇒ t=3. s(3) = 45 + 18 − 27 = 36 م',en:'(a) v = 15 + 4t − 3t² (b) v=0 ⇒ t=3. s(3) = 45 + 18 − 27 = 36 m'}},
+    {q:{ar:'خماسي الأضلاع ABCDE فيه BC يوازي AE، والزوايا ABC = ADC = AED = 90°، DAE = 26°، DE = 10 سم و CD = 16 سم. احسب لأقرب 3 أرقام معنوية: (أ) طول AD. (ب) الزاوية CAD. (ج) طول AB.',en:'Pentagon ABCDE, BC ∥ AE, ∠ABC = ∠ADC = ∠AED = 90°, ∠DAE = 26°, DE = 10 cm, CD = 16 cm. Calculate to 3 sf: (a) AD. (b) ∠CAD. (c) AB.'},m:7,a:'depends',svg:'jun11_p1_q29',e:{ar:'(أ) AD ≈ 18.9 سم (ب) ∠CAD ≈ 58.0° (ج) يعتمد على إكمال الحسابات المثلثية',en:'(a) AD ≈ 18.9 cm (b) ∠CAD ≈ 58.0° (c) Depends on completing trig calculations'}}
+  ]},
+
+  {id:'p2',title:{ar:'📕 الورقة 2 — Paper 2',en:'📕 Paper 2'},tier:'higher',color:'#059669',code:{ar:'4MB0/02 — ساعتان ونصف — 100 درجة',en:'4MB0/02 — 2h 30m — 100 Marks'},questions:[
+    {q:{ar:'طارت طائرة من لندن إلى اسطنبول بمتوسط سرعة 625 كم/س. مسافة الطيران 2500 كم. (أ) احسب الزمن بالساعات. في رحلة العودة، كان الزمن أقل بـ 30 دقيقة والمسافة 2500 كم. (ب) احسب متوسط السرعة للرحلتين معاً لأقرب عدد صحيح.',en:'A plane flew London to Istanbul at 625 km/h. Distance 2500 km. (a) Calculate time taken. Return journey took 30 mins less, distance 2500 km. (b) Calculate average speed for both journeys to nearest whole number.'},m:4,a:'4,667',e:{ar:'(أ) 4 ساعات (ب) 5000 ÷ 7.5 = 667 كم/س',en:'(a) 4 hours (b) 5000 ÷ 7.5 = 667 km/h'}},
+    {q:{ar:'(أ) حلّل تحليلاً تاماً: x³ − 5x² + 6x. (ب) ومن ثم، بسّط تبسيطاً تاماً الكسر الجبري المعطى.',en:'(a) Completely factorise x³ − 5x² + 6x. (b) Hence, completely simplify the given algebraic fraction.'},m:6,a:'x(x-2)(x-3)',e:{ar:'(أ) x(x − 2)(x − 3) (ب) يعتمد على المقام في الورقة',en:'(a) x(x − 2)(x − 3) (b) Depends on the denominator in paper'}},
+    {q:{ar:'في الشكل، ABC دائرة مركزها O. المستقيمان AB و OC متوازيان و ∠AOC = 124°. احسب مع ذكر الأسباب حجم الزاوية BCO بالدرجات.',en:'ABC is a circle centre O. AB and OC are parallel and ∠AOC = 124°. Calculate, giving reasons, the size of ∠BCO.'},m:4,a:'depends',e:{ar:'يعتمد على استنتاج الزوايا المتبادلة والمحيطية',en:'Depends on alternate and circle angle deductions'}},
+    {q:{ar:'لعبة تتكون من مخروط دائري قائم ونصف كرة. نصف قطر كلاهما 15 سم والارتفاع الجانبي للمخروط 39 سم. أثبت أن حجم اللعبة هو 4950π سم³.',en:'A toy is made from a right circular cone and a hemisphere. Radius of both is 15 cm and slant height of cone is 39 cm. Show that the volume of the toy is 4950π cm³.'},m:5,a:'proof',svg:'jun11_p2_q4',e:{ar:'h = √(39² − 15²) = 36. V = ⅓π(15²)(36) + ⅔π(15³) = 2700π + 2250π = 4950π',en:'h = √(39² − 15²) = 36. V = ⅓π(15²)(36) + ⅔π(15³) = 2700π + 2250π = 4950π'}},
+    {q:{ar:'مخطط فين: n(E) = 35, n(A ∪ B) = 27 و n(B′) = 17. أوجد: (أ) n((A ∪ B)′). (ب) n(A ∩ B′). (ج) بفرض x = 2y، أوجد قيمتي y و x.',en:'Venn diagram: n(E) = 35, n(A ∪ B) = 27 and n(B′) = 17. Find: (a) n((A ∪ B)′). (b) n(A ∩ B′). (c) Given x = 2y, calculate y and x.'},m:7,a:'8,9,depends',e:{ar:'(أ) 8 (ب) 9 (ج) يعتمد على تفاصيل المخطط',en:'(a) 8 (b) 9 (c) Depends on diagram details'}},
+    {q:{ar:'شبه المنحرف B هو صورة A بانعكاس حول x = −1. C صورة B بإزاحة (0, −8). D صورة C بدوران 90° عكس العقارب حول (−5, −3). (أ، ب، ج) ارسم. (د) صف التحويل المفرد من D إلى A.',en:'Trapezium B is image of A reflected in x = −1. C is B translated by (0, −8). D is C rotated 90° anticlockwise about (−5, −3). (a,b,c) Draw. (d) Describe single transformation A to D.'},m:8,a:'drawing',e:{ar:'رسم وتوصيف التحويل الهندسي',en:'Drawing and describing the geometric transformation'}},
+    {q:{ar:'الدوال f, g, h معطاة. (أ) أوجد وبسّط fg و h⁻¹. (ب) حل المعادلة fg(x) = h(x).',en:'Functions f, g, h given. (a) Find and simplify fg and h⁻¹. (b) Solve fg(x) = h(x).'},m:9,a:'depends',e:{ar:'يعتمد على تعريفات الدوال في الورقة',en:'Depends on function definitions in paper'}},
+    {q:{ar:'80% من العسر يجتازون الاختبار و 90% من الأيمن يجتازونه. في جزيرة Sinestra، ¾ السكان عسر والباقي أيمن. (أ) احتمال أن يكون الشخص أيمن. (ب) أكمل شجرة الاحتمالات. (ج) احتمال أن يكون (i) أعسر ويجتاز (ii) يجتاز. (د) إذا اجتاز الشخص، أوجد احتمال أن يكون أعسر.',en:'80% left-handed pass, 90% right-handed pass. In Sinestra, ¾ are left-handed. (a) P(right-handed). (b) Tree diagram. (c) P(left & pass), P(pass). (d) Given passed, P(left-handed).'},m:12,a:'0.25,0.6,0.825,8/11',e:{ar:'(أ) 0.25 (ج-i) 0.6 (ج-ii) 0.825 (د) 0.6/0.825 = 8/11',en:'(a) 0.25 (c-i) 0.6 (c-ii) 0.825 (d) 0.6/0.825 = 8/11'}},
+    {q:{ar:'المثلث OAB فيه OA = a و OB = b. النقطة D منتصف OA. النقطة C على AB حيث AC:CB = 1:2. النقطة E على AB حيث AE:EB = 2:1. F تقاطع OC و DE. أوجد المتجهات وأثبت قيم الثوابت.',en:'Triangle OAB with OA = a, OB = b. D is midpoint OA. C on AB with AC:CB = 1:2. E on AB with AE:EB = 2:1. F intersection of OC and DE. Find vectors and prove constants.'},m:13,a:'depends',e:{ar:'يتطلب حلاً متجهياً متكاملاً لإثبات تقاطع المستقيمات',en:'Requires full vector solution to prove line intersections'}},
+    {q:{ar:'متوازي مستطيلات قاعدته مربعة طول ضلعها x سم وارتفاعه y سم. (أ) أوجد مساحة السطح الكلية S. (ب) إذا كانت S = 50، أوجد y بدلالة x. (ج) أثبت أن V = x(25 − x²)/2. (د) باستخدام التفاضل، احسب قيمة x لأقصى حجم. (هـ، و، ز) أكمل الجدول وارسم المنحنى وأوجد x عندما V = 20.',en:'Cuboid with square base x cm and height y cm. (a) Find surface area S. (b) If S = 50, find y in terms of x. (c) Show V = x(25 − x²)/2. (d) Using calculus, find x for max volume. (e,f,g) Table, graph, x when V = 20.'},m:16,a:'2.89',svg:'jun11_p2_q10',e:{ar:'(د) dV/dx = (25 − 3x²)/2 = 0 ⇒ x² = 25/3 ⇒ x ≈ 2.89',en:'(d) dV/dx = (25 − 3x²)/2 = 0 ⇒ x² = 25/3 ⇒ x ≈ 2.89'}},
+    {q:{ar:'حقل مثلث ABC أفقي. AB = 54 م، BC = 35 م و ∠ABC = 100°. احسب لأقرب 3 أرقام معنوية: (أ) طول AC. (ب) الزاوية CAB. (ج) BD عمودي على AC، أوجد طول BD. (د) سارية عمودية عند منتصف BD، أوجد المسافة من C لقاعدة السارية. (هـ) زاوية الارتفاع من C لقمة السارية 40°، أوجد ارتفاعها.',en:'Triangular field ABC. AB = 54 m, BC = 35 m, ∠ABC = 100°. Calculate to 3 sf: (a) AC. (b) ∠CAB. (c) BD ⊥ AC, find BD. (d) Vertical mast at mid BD, distance from C. (e) Elevation from C is 40°, find mast height.'},m:16,a:'69.3,29.8,depends',svg:'jun11_p2_q11',e:{ar:'(أ) AC ≈ 69.3 م (ب) ∠CAB ≈ 29.8° (ج، د، هـ) تعتمد على الحسابات المثلثية المتسلسلة',en:'(a) AC ≈ 69.3 m (b) ∠CAB ≈ 29.8° (c,d,e) Depend on sequential trig calculations'}}
+  ]}
+];
+
+function buildQuestionIndex() {
+  allQuestions = [];
+  let totalCount = 0;
+  examData.forEach(p => {
+    p.questions.forEach((q, i) => {
+      allQuestions.push({paperId: p.id, questionIndex: i, id: `${p.id}-q${i}`});
+      totalCount++;
+    });
+  });
+  document.getElementById('total-questions-count').textContent = totalCount;
+}
+
+function saveState() {
+  const state = {
+    answers: {},
+    studentInfo: {
+      name: document.getElementById('studentName').value,
+      class: document.getElementById('studentClass').value,
+      date: document.getElementById('examDate').value
+    },
+    lang: currentLang,
+    darkMode: document.documentElement.classList.contains('dark'),
+    timeRemaining: timeRemaining
+  };
+  document.querySelectorAll('.answer-input').forEach(i => {
+    const c = i.closest('.question-card');
+    if (c) state.answers[c.id] = i.value;
+  });
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : null;
+  } catch(e) { return null; }
+}
+
+function restoreState(state) {
+  if (!state) return;
+  if (state.answers) {
+    document.querySelectorAll('.answer-input').forEach(i => {
+      const c = i.closest('.question-card');
+      if (c && state.answers[c.id] !== undefined) {
+        i.value = state.answers[c.id];
+        checkAnswer(i);
+      }
+    });
+  }
+  if (state.studentInfo) {
+    if (state.studentInfo.name) document.getElementById('studentName').value = state.studentInfo.name;
+    if (state.studentInfo.class) document.getElementById('studentClass').value = state.studentInfo.class;
+    if (state.studentInfo.date) document.getElementById('examDate').value = state.studentInfo.date;
+  }
+  if (state.darkMode) toggleDarkMode(true);
+  if (state.timeRemaining && state.timeRemaining > 0) timeRemaining = state.timeRemaining;
+}
+
+function saveStudentInfo() { saveState(); }
+
+function renderSidebar() {
+  const sb = document.getElementById('sidebar');
+  let html = `<div class="sidebar-title">${T.sidebar_title[currentLang]}</div>`;
+  examData.forEach(p => {
+    const answeredCount = countAnsweredInPaper(p.id);
+    html += `<div class="sidebar-session">${p.title[currentLang]} <span class="answered-counter">${answeredCount}/${p.questions.length}</span></div>`;
+    p.questions.forEach((q, i) => {
+      const qId = `${p.id}-q${i}`;
+      const card = document.getElementById(qId);
+      let statusClass = '';
+      if (card) {
+        if (card.classList.contains('correct')) statusClass = 'answered correct';
+        else if (card.classList.contains('incorrect')) statusClass = 'answered incorrect';
+        else if (card.querySelector('.answer-input')?.value) statusClass = 'answered';
+      }
+      html += `<a href="#${qId}" class="sidebar-link ${statusClass}">${T.q_word[currentLang]} ${i+1} (${q.m}${T.marks[currentLang].charAt(0)})</a>`;
+    });
+  });
+  sb.innerHTML = html;
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function renderExam() {
+  const c = document.getElementById('exam-content');
+  let html = '';
+  examData.forEach(p => {
+    html += `<section id="${p.id}" class="page-break">
+      <div class="section-header" style="background:linear-gradient(135deg,${p.color},${p.color}cc);">
+        <h2><span class="paper-badge">📄 ${p.title[currentLang]}</span>
+        <span style="opacity:0.9;font-size:0.8rem;">${p.code[currentLang]}</span>
+        — ${p.questions.length} ${T.questions_word[currentLang]}</h2>
+      </div>`;
+    p.questions.forEach((q, i) => {
+      const qId = `${p.id}-q${i}`;
+      const svgHtml = q.svg && SVG_FIGURES[q.svg] ? SVG_FIGURES[q.svg] : '';
+      html += `<div class="question-card" id="${qId}">
+        <p style="margin:0 0 6px;">
+          <strong>${T.q_word[currentLang]} ${i+1}.</strong>
+          ${escapeHtml(q.q[currentLang])}
+          <span class="marks-badge">${q.m} ${T.marks[currentLang]}</span>
+        </p>
+        ${svgHtml}
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px;">
+          <input type="text" class="answer-input" data-answer="${escapeHtml(q.a)}" data-paper="${p.id}"
+                 placeholder="${T.answer_ph[currentLang]}" oninput="handleAnswerInput(this)">
+          <button class="reveal-btn" onclick="toggleSubAnswer(this)">👁️</button>
+        </div>
+        <div class="answer-box hidden">✅ ${escapeHtml(q.e[currentLang])}</div>
+      </div>`;
+    });
+    html += `</section>`;
+  });
+  c.innerHTML = html;
+  document.querySelectorAll('.svg-caption').forEach(el => {
+    el.innerHTML = currentLang === 'ar' ? el.getAttribute('data-cap-ar') : el.getAttribute('data-cap-en');
+  });
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.body.classList.toggle('en-mode', lang === 'en');
+  const elements = {
+    'time-label':'time_label','st-papers':'st_papers','st-questions':'st_questions',
+    'st-answered':'st_answered','st-marks':'st_marks','btn-toggle':'btn_toggle',
+    'btn-print':'btn_print','btn-expand':'btn_expand','btn-collapse':'btn_collapse',
+    'btn-submit':'btn_submit','btn-export':'btn_export','btn-reset':'btn_reset',
+    'btn-share':'btn_share','h-title':'h_title','h-sub':'h_sub','h-papers':'h_papers',
+    'h-warn':'h_warn','res-title':'res_title','rl-name':'rl_name','rl-date':'rl_date',
+    'rl-total':'rl_total','rl-rate':'rl_rate','btn-printres':'btn_printres',
+    'modal-title':'reset_title','modal-message':'reset_message'
+  };
+  Object.entries(elements).forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (el && T[key]) el.innerHTML = T[key][lang];
+  });
+  document.getElementById('studentName').placeholder = T.ph_name[lang];
+  document.getElementById('studentClass').placeholder = T.ph_class[lang];
+  document.getElementById('examDate').placeholder = T.ph_date[lang];
+  const st = {};
+  document.querySelectorAll('.answer-input').forEach(i => {
+    const c = i.closest('.question-card');
+    if (c) st[c.id] = i.value;
+  });
+  renderSidebar(); renderExam();
+  document.querySelectorAll('.answer-input').forEach(i => {
+    const c = i.closest('.question-card');
+    if (c && st[c.id] !== undefined) {
+      i.value = st[c.id];
+      checkAnswer(i);
+    }
+  });
+  updateProgress();
+  saveState();
+}
+
+function toggleSubAnswer(btn) {
+  const ab = btn.closest('.question-card').querySelector('.answer-box');
+  if (ab) ab.classList.toggle('hidden');
+}
+function toggleAllAnswers() {
+  answersVisible = !answersVisible;
+  document.querySelectorAll('.answer-box').forEach(el => el.classList.toggle('hidden', !answersVisible));
+}
+function scrollToTop() { window.scrollTo({top: 0, behavior: 'smooth'}); }
+function collapseAll() { document.querySelectorAll('.answer-box').forEach(b => b.classList.add('hidden')); answersVisible = false; }
+function expandAll() { document.querySelectorAll('.answer-box').forEach(b => b.classList.remove('hidden')); answersVisible = true; }
+
+function toggleDarkMode(forceOn) {
+  const isDark = document.documentElement.classList.contains('dark');
+  if (forceOn !== undefined) document.documentElement.classList.toggle('dark', forceOn);
+  else document.documentElement.classList.toggle('dark', !isDark);
+  const darkBtn = document.getElementById('darkModeBtn');
+  if (darkBtn) darkBtn.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+  saveState();
+}
+
+function showToast(message, duration = 2000) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), duration);
+}
+
+function confirmReset() { document.getElementById('resetModal').classList.add('show'); }
+function closeModal() { document.getElementById('resetModal').classList.remove('show'); }
+
+function resetExam() {
+  document.querySelectorAll('.answer-input').forEach(i => {
+    i.value = '';
+    i.classList.remove('is-correct', 'is-incorrect');
+    const card = i.closest('.question-card');
+    if (card) card.classList.remove('correct', 'incorrect');
+  });
+  document.getElementById('studentName').value = '';
+  document.getElementById('studentClass').value = '';
+  document.getElementById('examDate').value = '';
+  document.getElementById('results-panel').classList.add('hidden');
+  collapseAll();
+  updateProgress();
+  saveState();
+  renderSidebar();
+  closeModal();
+  showToast(T.reset_success[currentLang]);
+}
+
+function exportData() {
+  const state = loadState() || {answers: {}, studentInfo: {}};
+  document.querySelectorAll('.answer-input').forEach(i => {
+    const c = i.closest('.question-card');
+    if (c) state.answers[c.id] = i.value;
+  });
+  state.studentInfo = {
+    name: document.getElementById('studentName').value,
+    class: document.getElementById('studentClass').value,
+    date: document.getElementById('examDate').value
+  };
+  state.exportDate = new Date().toISOString();
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Edexcel_MathB_Jun11_${new Date().toISOString().split('T')[0]}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast(T.export_success[currentLang]);
+}
+
+function normalize(s) {
+  if (!s) return '';
+  return s.toLowerCase().replace(/\s+/g, '').replace(/[×*]/g, '*').replace(/[−]/g, '-')
+    .replace(/،/g, ',').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3')
+    .replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/∛/g, 'cbrt').replace(/%/g,'')
+    .replace(/\[/g,'').replace(/\]/g,'').replace(/\(/g,'').replace(/\)/g,'');
+}
+
+function checkAnswer(input) {
+  const correct = input.dataset.answer;
+  const user = input.value.trim();
+  const card = input.closest('.question-card');
+  if (!correct || correct === 'shown' || correct === 'depends' || correct === 'construction' || correct === 'proof' || correct === 'tree' || correct === 'drawing' || correct === 'coords' || correct === 'description' || !user) {
+    card.classList.remove('correct', 'incorrect');
+    input.classList.remove('is-correct', 'is-incorrect');
+    updateProgress(); renderSidebar(); return;
+  }
+  const cn = normalize(correct);
+  const un = normalize(user);
+  const parts = cn.split(',').map(p => p.trim()).filter(p => p.length > 0);
+  let isCorrect = false;
+  if (un === cn) isCorrect = true;
+  if (!isCorrect) {
+    const userParts = un.split(',').map(p => p.trim()).filter(p => p.length > 0);
+    if (userParts.length > 0 && userParts.every(up => parts.some(cp => up === cp || cp.includes(up) || up.includes(cp)))) {
+      isCorrect = true;
+    }
+  }
+  if (!isCorrect) {
+    const userNum = parseFloat(un);
+    if (!isNaN(userNum)) {
+      for (const part of parts) {
+        const partNum = parseFloat(part);
+        if (!isNaN(partNum)) {
+          const tolerance = Math.abs(partNum * 0.02) + 0.01;
+          if (Math.abs(userNum - partNum) <= tolerance) { isCorrect = true; break; }
+        }
+      }
+    }
+  }
+  if (isCorrect) {
+    card.classList.add('correct'); card.classList.remove('incorrect');
+    input.classList.add('is-correct'); input.classList.remove('is-incorrect');
+  } else {
+    card.classList.add('incorrect'); card.classList.remove('correct');
+    input.classList.add('is-incorrect'); input.classList.remove('is-correct');
+  }
+  updateProgress(); renderSidebar(); saveState();
+}
+
+function handleAnswerInput(input) { checkAnswer(input); }
+
+function countAnsweredInPaper(paperId) {
+  let count = 0;
+  document.querySelectorAll(`.answer-input[data-paper="${paperId}"]`).forEach(i => {
+    if (i.value.trim()) count++;
+  });
+  return count;
+}
+
+function updateProgress() {
+  const inputs = document.querySelectorAll('.answer-input');
+  let answered = 0;
+  inputs.forEach(i => { if (i.value.trim()) answered++; });
+  const pct = inputs.length > 0 ? Math.round(answered / inputs.length * 100) : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = pct + '%';
+  document.getElementById('answered-count').textContent = answered;
+}
+
+function navigateQuestion(direction) {
+  if (allQuestions.length === 0) return;
+  currentQuestionIndex = (currentQuestionIndex + direction + allQuestions.length) % allQuestions.length;
+  const q = allQuestions[currentQuestionIndex];
+  const el = document.getElementById(q.id);
+  if (el) {
+    el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    el.classList.add('ring-2', 'ring-green-400');
+    setTimeout(() => el.classList.remove('ring-2', 'ring-green-400'), 1500);
+  }
+}
+
+function gradeExam() {
+  let totalCorrect = 0, totalQ = 0, totalMarks = 0, earnedMarks = 0;
+  document.querySelectorAll('.answer-input').forEach(input => {
+    totalQ++;
+    const card = input.closest('.question-card');
+    const correct = input.dataset.answer;
+    const user = input.value.trim();
+    const marks = parseInt(card.querySelector('.marks-badge').textContent);
+    totalMarks += marks;
+    if (correct && correct !== 'shown' && correct !== 'depends' && correct !== 'construction' && correct !== 'proof' && correct !== 'tree' && correct !== 'drawing' && correct !== 'coords' && correct !== 'description' && user) {
+      const cn = normalize(correct);
+      const un = normalize(user);
+      const parts = cn.split(',').map(p => p.trim()).filter(p => p.length > 0);
+      let isCorrect = false;
+      if (un === cn) isCorrect = true;
+      if (!isCorrect) {
+        const userParts = un.split(',').map(p => p.trim()).filter(p => p.length > 0);
+        if (userParts.length > 0 && userParts.every(up => parts.some(cp => up === cp || cp.includes(up) || up.includes(cp)))) {
+          isCorrect = true;
+        }
+      }
+      if (!isCorrect) {
+        const userNum = parseFloat(un);
+        if (!isNaN(userNum)) {
+          for (const part of parts) {
+            const partNum = parseFloat(part);
+            if (!isNaN(partNum)) {
+              const tolerance = Math.abs(partNum * 0.02) + 0.01;
+              if (Math.abs(userNum - partNum) <= tolerance) { isCorrect = true; break; }
+            }
+          }
+        }
+      }
+      if (isCorrect) {
+        totalCorrect++;
+        earnedMarks += marks;
+        if (card) { card.classList.add('correct'); card.classList.remove('incorrect'); }
+      } else {
+        if (card) { card.classList.add('incorrect'); card.classList.remove('correct'); }
+      }
+    }
+  });
+  const score = totalMarks > 0 ? Math.round(earnedMarks / totalMarks * 100) : 0;
+  document.getElementById('res-name').textContent = document.getElementById('studentName').value || T.student_default[currentLang];
+  document.getElementById('res-date').textContent = document.getElementById('examDate').value || new Date().toLocaleDateString();
+  document.getElementById('res-total').textContent = `${earnedMarks} / ${totalMarks}`;
+  document.getElementById('success-percent').textContent = score + '%';
+  const badge = document.getElementById('success-badge');
+  if (score >= 90) { badge.textContent = T.grade_excellent[currentLang]; badge.className = 'success-badge grade-excellent'; }
+  else if (score >= 75) { badge.textContent = T.grade_good[currentLang]; badge.className = 'success-badge grade-good'; }
+  else if (score >= 50) { badge.textContent = T.grade_pass[currentLang]; badge.className = 'success-badge grade-pass'; }
+  else { badge.textContent = T.grade_fail[currentLang]; badge.className = 'success-badge grade-fail'; }
+  document.getElementById('results-panel').classList.remove('hidden');
+  document.getElementById('results-panel').scrollIntoView({behavior: 'smooth'});
+  renderSidebar();
+}
+
+function shareResults() {
+  const name = document.getElementById('res-name').textContent;
+  const total = document.getElementById('res-total').textContent;
+  const percent = document.getElementById('success-percent').textContent;
+  const badge = document.getElementById('success-badge').textContent;
+  const text = `📐 نتائج Edexcel IGCSE Math B Jun 2011\n👤 ${name}\n📊 ${total} (${percent})\n🏆 ${badge}\n\nPrepared by Mr. Mohammed Hesham`;
+  if (navigator.share) {
+    navigator.share({title: 'نتائج الامتحان', text: text}).catch(() => copyToClipboard(text));
+  } else { copyToClipboard(text); }
+}
+
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text).then(() => showToast(T.copy_success[currentLang])).catch(() => {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    try { document.execCommand('copy'); showToast(T.copy_success[currentLang]); } catch(e) {}
+    document.body.removeChild(textarea);
+  });
+}
+
+function formatTime(seconds) {
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = seconds % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function updateTimerDisplay() {
+  const display = document.getElementById('timerDisplay');
+  if (display) {
+    display.textContent = formatTime(timeRemaining);
+    if (timeRemaining <= 600) display.classList.add('warning');
+    else display.classList.remove('warning');
+  }
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    if (!timerRunning) return;
+    timeRemaining--;
+    updateTimerDisplay();
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert(T.timeup[currentLang]);
+      gradeExam();
+    }
+    if (timeRemaining % 30 === 0) saveState();
+  }, 1000);
+}
+
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  const btn = document.getElementById('timerToggle');
+  if (btn) btn.textContent = timerRunning ? '⏸️' : '▶️';
+}
+
+document.addEventListener('click', function(e) {
+  if (e.target.matches('a[href^="#"]')) {
+    e.preventDefault();
+    const href = e.target.getAttribute('href');
+    if (href && href.length > 1) {
+      const target = document.querySelector(href);
+      if (target) {
+        target.scrollIntoView({behavior: 'smooth', block: 'start'});
+        const qId = href.substring(1);
+        const idx = allQuestions.findIndex(q => q.id === qId);
+        if (idx !== -1) currentQuestionIndex = idx;
+      }
+    }
+  }
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.altKey && e.key === 'ArrowLeft') { navigateQuestion(currentLang === 'ar' ? 1 : -1); e.preventDefault(); }
+  if (e.altKey && e.key === 'ArrowRight') { navigateQuestion(currentLang === 'ar' ? -1 : 1); e.preventDefault(); }
+  if (e.ctrlKey && e.key === 's') { saveState(); showToast(T.save_success[currentLang]); e.preventDefault(); }
+});
+
+setInterval(saveState, 10000);
+window.addEventListener('beforeunload', saveState);
+
+window.addEventListener('DOMContentLoaded', () => {
+  buildQuestionIndex();
+  renderSidebar();
+  renderExam();
+  const savedState = loadState();
+  if (savedState) {
+    restoreState(savedState);
+    if (savedState.lang) setLanguage(savedState.lang);
+  }
+  startTimer();
+  updateProgress();
+});
+</script>
+</body>
+</html>
